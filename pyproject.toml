@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sme-training-roi-warehouse"
+version = "0.1.0"
+description = "Medallion (Bronze-Silver-Gold) SQL Star Schema analytics warehouse, automated SQL data-quality assertions, and BI-ready KPI marts for SME AI training cohorts and automation ROI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    {name = "Alejandro Montejo de Luna"}
+]
+dependencies = [
+    "matplotlib>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+sme-roi-warehouse = "sme_roi_warehouse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
