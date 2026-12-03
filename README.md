@@ -11,7 +11,7 @@ Training providers and SME digitalization programs receive fragmented raw CSV ex
 ## Quickstart (Run Locally in 30 Seconds)
 
 ```bash
-git clone https://github.com/xx636xx/sme-training-roi-warehouse.git
+git clone https://github.com/alexmontejodeluna/sme-training-roi-warehouse.git
 cd sme-training-roi-warehouse
 
 python -m venv .venv
