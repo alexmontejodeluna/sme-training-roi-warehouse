@@ -4,7 +4,7 @@
 
 ## Did the class hold at 90%? · Alejandro Montejo de Luna
 
-**[Teaching guide, cases and rubric · ES](transferencia/README.md)** · [Download the interactive lab](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/raw/refs/heads/main/docs/index.html) · [Synthetic cases](transferencia/grupo.csv)
+**[Open the live simulator · ES](https://alexmontejodeluna.github.io/sme-training-roi-warehouse/)** · **[Teaching guide, cases and rubric · ES](transferencia/README.md)** · [Download the interactive lab](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/raw/refs/heads/main/docs/index.html) · [Synthetic cases](transferencia/grupo.csv)
 
 In a separate follow-up exercise, 27 of 30 people passed an assisted task and 18 of 20 passed a different task without an assistant a week later. Both rates are 90%. Can we claim that 80% of the original group passed the second task? Explore the ten missing outcomes before deciding. The exercise works offline and measures neither training impact nor financial return.
 

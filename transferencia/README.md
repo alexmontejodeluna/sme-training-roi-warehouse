@@ -2,7 +2,7 @@
 
 **Alejandro Montejo de Luna** · Coordinación de formación en IA aplicada a empresas · [MIT](../LICENSE)
 
-[Descargar el simulador para usar sin conexión](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/raw/refs/heads/main/docs/index.html) · [30 casos sintéticos](grupo.csv) · [Resultados](resumen.json) · [Solución técnica](auditar.py)
+**[Abrir la demo](https://alexmontejodeluna.github.io/sme-training-roi-warehouse/)** · [Descargar el simulador para usar sin conexión](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/raw/refs/heads/main/docs/index.html) · [30 casos sintéticos](grupo.csv) · [Resultados](resumen.json) · [Solución técnica](auditar.py)
 
 En el taller, 27 de 30 personas superan una tarea con apoyo. Una semana después, 18 de las 20 que vuelven superan otra sin asistente. Dirección quiere saber si al menos el 80 % del grupo original puede resolver el segundo caso. Antes de tocar los controles, redacta una frase para el informe.
 
@@ -73,3 +73,7 @@ python -m unittest discover -s tests -p test_transferencia.py -v
 ```
 
 En [grupo.csv](grupo.csv), cada fila representa un caso ficticio emparejado. Los valores 1 y 0 indican supera y no supera. Una celda vacía en día 7 indica que no hay observación. La prueba enumera las 2¹⁰ combinaciones de resultados pendientes y contrasta el cálculo del umbral con los recuentos completos. Para regenerar los archivos, ejecuta `python transferencia/auditar.py` sin opciones. Este pequeño conjunto es independiente del almacén de datos principal y no altera sus indicadores.
+
+![El mismo 90 % con 27 de 30 en el taller y 18 de 20 en el seguimiento. Hacen falta 6 éxitos entre los 10 casos pendientes para llegar al 80 % del grupo.](seguimiento.png)
+
+[Gráfico reproducible](grafico.ps1) · En PowerShell 7 para Windows, ejecuta `./transferencia/grafico.ps1` después de comprobar el resumen. Cada panel está ordenado por resultado. Para emparejar casos usa el CSV.
