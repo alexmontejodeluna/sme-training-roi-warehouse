@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Se mantiene el 90 %? · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e37;background:#f8f6ee;font:17px/1.48 system-ui,sans-serif}
+main{width:min(980px,92%);margin:28px auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #aeb9b6;padding-bottom:15px}header strong{letter-spacing:.13em;font-size:.8rem}h1{font:normal clamp(2.4rem,5.4vw,4rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 12px}
+h2{font-size:1.15rem;margin:0 0 8px}p{margin:8px 0 15px}a{color:#006454}button{border:1px solid #1a514d;background:transparent;color:#143d3b;cursor:pointer;padding:9px 16px;font:inherit;border-radius:6px}
+button:hover,button[aria-pressed=true]{color:white;background:#075d53}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+article,details{padding:21px;border-radius:12px;border:1px solid #c7d2ca;background:#fff}
+.matrix{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;margin:18px 0}.box{border-radius:4px;aspect-ratio:1;display:grid;place-items:center;font-size:.9rem;font-weight:bold}
+.y{background:#087868;color:white}.n{background:#a53723;color:white}.m{background:#f9e9bd;color:#704005;border:1px dashed #95631e}
+.num{font-size:1.65rem;letter-spacing:-.04em;font-weight:650}small,footer,header{font-size:.92rem}figure{margin:0}
+#lab{background:#12313b;color:white;padding:23px;border-radius:12px;margin:18px 0}
+#lab button{color:white;border-color:#a1cfc3}input{width:100%;accent-color:#83e0bb;margin:15px 0}
+#decision{background:#dcf4df;color:#073b33;padding:14px;border-radius:6px;margin:0}
+#decision.retry{background:#ffe9b8;color:#5a3500}#result{color:#a5edd5}summary{cursor:pointer;font-weight:bold}footer{margin:25px 0}output{font-weight:bold}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:12px}article,#lab{padding:16px}.matrix{gap:4px}body{font-size:16px}.box{font-size:.76rem}}
+@media print{body{background:white}button,input{display:none}#lab,#result{color:black;background:white}article,details,#lab{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><strong>IA EN LA EMPRESA · EVALUACIÓN</strong><span>Datos sintéticos · Alejandro Montejo de Luna</span></header>
+<h1>¿Se mantiene el 90 %?</h1>
+<p>El equipo revisa una respuesta de IA con ayuda en el taller. Una semana después le propones otro caso sin asistente. ¿Qué dirías a quien tiene que decidir si repetir el curso?</p>
+<div class="grid">
+<article><h2>En el taller · Con apoyo</h2><div class="num" id="first"></div><figure id="a"></figure></article>
+<article><h2>Día 7 · Sin asistente</h2><div class="num" id="second"></div><figure id="b"></figure></article>
+</div>
+<small>✓ Supera la tarea &nbsp; × Aún no la supera &nbsp; ? Sin evidencia. Cada cuadro representa un caso. Los recuentos se agrupan por resultado, no por identidad.</small>
+<div id="lab">
+<div class="row"><h2>¿Qué puedes afirmar del grupo completo?</h2><button id="reset">Reiniciar</button></div>
+<p id="bounds"></p>
+<div class="grid">
+<label>Objetivo del equipo · <output id="tel" for="goal"></output><input id="goal" type="range" min="1" max="100"></label>
+<label>Éxitos hipotéticos entre las ausencias · <output id="sel" for="ok"></output><input id="ok" type="range" min="0"></label>
+</div>
+<div aria-live="polite"><p id="result"></p><p id="decision"></p></div>
+</div>
+<details><summary>Seguir a las mismas personas</summary>
+<p id="pairs"></p><p>También cambian la tarea, el apoyo y el tiempo transcurrido. El ejercicio permite detectar qué conclusiones faltan por justificar. Para atribuir una diferencia al curso habría que diseñar una comparación adecuada.</p>
+<p><strong>Prueba de salida.</strong> Con un objetivo del 80 %, ¿qué pasaría si cinco casos pendientes superasen la tarea y los otros cinco no? Defiende tu respuesta con el número de casos, sin redondear el porcentaje.</p></details>
+<footer><span>Alejandro Montejo de Luna · MIT</span><a href="https://github.com/alexmontejodeluna/sme-training-roi-warehouse/tree/main/transferencia">Guía, casos y soluciones</a><button onclick="window.print()">Imprimir</button></footer>
+</main>
+<script>
+const d={"n": 30, "first": 27, "observed": 20, "passed": 18, "unknown": 10, "maximum": 28, "threshold": 80, "target": 24, "needed": 6, "cells": {"11": 17, "10": 2, "01": 1, "00": 0, "1?": 8, "0?": 2}};
+const $=id=>document.getElementById(id);
+const pct=(x,n)=>n?(100*x/n).toLocaleString('es-ES',{maximumFractionDigits:1})+' %':'sin observaciones';
+function show(id,label,p,n){
+  $(label).textContent=p+' de '+n+' · '+pct(p,n);
+  const el=$(id);
+  el.setAttribute('aria-label',p+' superan, '+(n-p)+' no superan y '+(d.n-n)+' sin evidencia');
+  el.innerHTML='<div class="matrix" aria-hidden="true">'+['y','n','m'].map((cls,i)=>('<div class="box '+cls+'">'+['✓','×','?'][i]+'</div>').repeat([p,n-p,d.n-n][i])).join('')+'</div><small>'+p+' superan · '+(n-p)+' no superan · '+(d.n-n)+' sin evidencia</small>';
+}
+show('a','first',d.first,d.n);show('b','second',d.passed,d.observed);
+$('bounds').textContent='Hay '+d.passed+' éxitos confirmados y faltan '+d.unknown+' pruebas. Según cómo se resolvieran, el resultado final podría estar entre '+pct(d.passed,d.n)+' y '+pct(d.maximum,d.n)+'.';
+$('pairs').textContent='Entre quienes volvieron, '+d.cells['11']+' superaron las dos tareas, '+d.cells['10']+' solo la primera, '+d.cells['01']+' solo la segunda y '+d.cells['00']+' ninguna. De quienes faltaron, '+d.cells['1?']+' habían superado la primera.';
+function update(){
+  const target=+$('goal').value,k=+$('ok').value,need=Math.ceil(d.n*target/100),diff=need-d.passed;
+  $('tel').textContent=target+' %'; $('sel').textContent=k+' de '+d.unknown;
+  $('result').textContent='Escenario simulado · '+(d.passed+k)+' de '+d.n+' ('+pct(d.passed+k,d.n)+'). '+(k>=diff?'Alcanzaría':'No alcanzaría')+' el objetivo de '+need+' casos.';
+  $('decision').className=diff>0?'retry':'';
+  $('decision').textContent='Con la evidencia actual · '+(diff<=0?'Ya hay suficientes casos confirmados.':diff>d.unknown?'Ni con todos los pendientes se alcanzaría el objetivo.':'Aún no se puede decidir. Harían falta al menos '+diff+' de los '+d.unknown+' casos pendientes para alcanzar el objetivo.');
+}
+function reset(){ $('ok').max=d.unknown;$('ok').value=0;$('goal').value=d.threshold;update()}
+$('reset').onclick=reset;$('goal').oninput=update;$('ok').oninput=update;reset();
+</script></html>

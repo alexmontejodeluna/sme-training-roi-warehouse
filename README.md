@@ -1,5 +1,16 @@
 # SME Training & AI ROI Warehouse
 
+[![Classroom and warehouse](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/actions/workflows/classroom.yml/badge.svg)](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/actions/workflows/classroom.yml)
+
+## Did the class hold at 90%? · Alejandro Montejo de Luna
+
+**[Teaching guide, cases and rubric · ES](transferencia/README.md)** · [Download the interactive lab](https://github.com/alexmontejodeluna/sme-training-roi-warehouse/raw/refs/heads/main/docs/index.html) · [Synthetic cases](transferencia/grupo.csv)
+
+In a separate follow-up exercise, 27 of 30 people passed an assisted task and 18 of 20 passed a different task without an assistant a week later. Both rates are 90%. Can we claim that 80% of the original group passed the second task? Explore the ten missing outcomes before deciding. The exercise works offline and measures neither training impact nor financial return.
+
+## Data warehouse
+
+
 **Medallion (`Bronze → Silver → Gold`) SQL Star Schema analytics warehouse, dbt-style automated SQL data-quality assertions, and BI-ready KPI marts (Power BI / Looker Studio / Excel Power Query) for SME AI training cohorts and automation ROI.**
 
 Training providers and SME digitalization programs receive fragmented raw CSV exports across LMS enrollments, module assessments, company profiles, and post-course automation surveys—filled with duplicate completion syncs, inconsistent sector casing (`"Retail"` / `"RETAIL "`), orphan foreign keys, negative hours, and out-of-range scores. **SME Training & AI ROI Warehouse** implements a reproducible, SQL-first Medallion pipeline in SQLite (`sql/01` through `sql/05`) that quarantines invalid rows, deduplicates events via SQL `ROW_NUMBER()` window functions, models a Kimball Star Schema (`dim_company`, `dim_learner`, `dim_module`, `fact_module_completions`, `fact_automation_roi`), validates 8 automated SQL assertions (0 failing rows), and exports clean Gold CSV marts ready for BI dashboards.

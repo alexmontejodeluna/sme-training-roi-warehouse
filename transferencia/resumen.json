@@ -1,0 +1,19 @@
+{
+  "n": 30,
+  "first": 27,
+  "observed": 20,
+  "passed": 18,
+  "unknown": 10,
+  "maximum": 28,
+  "threshold": 80,
+  "target": 24,
+  "needed": 6,
+  "cells": {
+    "11": 17,
+    "10": 2,
+    "01": 1,
+    "00": 0,
+    "1?": 8,
+    "0?": 2
+  }
+}
